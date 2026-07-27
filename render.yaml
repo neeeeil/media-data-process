@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: media-data-process-api
+    env: python
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: CORS_ORIGINS
+        value: https://media-data-process-web.onrender.com
+
+  - type: web
+    name: media-data-process-web
+    env: static
+    rootDir: frontend
+    buildCommand: npm install && npm run build
+    staticPublishPath: dist
+    envVars:
+      - key: VITE_API_BASE_URL
+        value: https://media-data-process-api.onrender.com

@@ -57,6 +57,27 @@ Returns a summary JSON payload and a `download_id`.
 
 Downloads the processed workbook.
 
+## Deploy On Render
+
+This repo includes `render.yaml` for Render Blueprint deployment.
+
+1. Connect GitHub to Render.
+2. In Render, choose `New` -> `Blueprint`.
+3. Select `neeeeil/media-data-process`.
+4. Render will create:
+   - `media-data-process-api`
+   - `media-data-process-web`
+5. After both services deploy, open:
+
+```text
+https://media-data-process-web.onrender.com
+```
+
+If Render changes the service URL, update:
+
+- Backend `CORS_ORIGINS`
+- Frontend `VITE_API_BASE_URL`
+
 ## Processing Rules
 
 The processor expects a sheet with columns including:
